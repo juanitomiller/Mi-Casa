@@ -1,0 +1,8 @@
+{
+  "name": "micasa-proyecto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototipo MiCasa con Node.js y Supabase",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js", "test": "node --test" }
+}
