@@ -24,7 +24,7 @@ const server=http.createServer(async(req,res)=>{try{
   if(route.startsWith('/api/auth/')&&req.method==='POST'&&limited(req))return send(res,429,{error:'Demasiados intentos. Vuelve a intentar más tarde.'});
   if(route==='/api/auth/registro'&&req.method==='POST'){
     const {email,password}=await body(req);if(typeof email!=='string'||!/^\S+@\S+\.\S+$/.test(email)||email.length>254||typeof password!=='string'||password.length<10||password.length>128)return send(res,400,{error:'Ingresa un correo válido y una contraseña de al menos 10 caracteres.'});
-    const r=await request('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:email.toLowerCase().trim(),password})});if(!r.ok)return send(res,400,{error:'No se pudo registrar la cuenta. Revisa los datos o inténtalo más tarde.'});if(r.data?.access_token)setSession(res,r.data);return send(res,200,{message:'Revisa tu correo para confirmar la cuenta, si corresponde.',authenticated:!!r.data?.access_token});
+    const verifier=crypto.randomBytes(48).toString('base64url');const challenge=crypto.createHash('sha256').update(verifier).digest('base64url');const r=await request('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:email.toLowerCase().trim(),password,code_challenge:challenge,code_challenge_method:'s256'})});if(!r.ok)return send(res,400,{error:'No se pudo registrar la cuenta. Revisa los datos o inténtalo más tarde.'});if(r.data?.access_token)setSession(res,r.data);else res.setHeader('Set-Cookie',cookie('mc_verify',verifier,86400));return send(res,200,{message:'Revisa tu correo y abre el enlace en este mismo navegador. Si usas otro dispositivo, inicia sesión con tu contraseña.',authenticated:!!r.data?.access_token});
   }
   if(route==='/api/auth/ingreso'&&req.method==='POST'){
     const {email,password}=await body(req);if(typeof email!=='string'||typeof password!=='string'||email.length>254||password.length>128)return send(res,400,{error:'Datos no válidos.'});
@@ -43,9 +43,15 @@ const server=http.createServer(async(req,res)=>{try{
   const match=route.match(/^\/api\/consumos\/(\d+)$/);if(match&&req.method==='DELETE'){const r=await request('/rest/v1/consumos?id=eq.'+match[1],{method:'DELETE',headers:{...headers,Prefer:'return=representation'}});return send(res,r.ok?200:502,r.ok?{deleted:r.data?.length||0}:{error:'No se pudo eliminar el registro.'})}
   return send(res,404,{error:'No encontrado.'});
  }
+ if(req.method==='GET'&&route==='/'&&(url.searchParams.has('code')||url.searchParams.has('error_code'))){
+  const verifier=cookies(req).mc_verify,code=url.searchParams.get('code');let success=false;
+  if(BASE&&KEY&&verifier&&code&&code.length<1000){const r=await request('/auth/v1/token?grant_type=pkce',{method:'POST',body:JSON.stringify({auth_code:code,code_verifier:verifier})});if(r.ok&&r.data?.access_token&&r.data?.refresh_token){setSession(res,r.data);const current=res.getHeader('Set-Cookie');res.setHeader('Set-Cookie',[...(Array.isArray(current)?current:[current]),cookie('mc_verify','',0)]);success=true;}}
+  if(!success)res.setHeader('Set-Cookie',cookie('mc_verify','',0));
+  res.writeHead(303,{'Location':success?'/?confirmacion=ok#micuenta':'/?confirmacion=error#micuenta','Cache-Control':'no-store','Referrer-Policy':'no-referrer'});return res.end();
+ }
  if(req.method!=='GET')return send(res,405,{error:'Método no permitido.'});
- const filename=route==='/'?'index.html':route==='/app.js'?'app.js':null;if(!filename)return send(res,404,{error:'No encontrado.'});
- const data=fs.readFileSync(path.join(pub,filename));res.writeHead(200,{'Content-Type':filename.endsWith('.js')?'text/javascript; charset=utf-8':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'DENY'});res.end(data);
+ const filename=route==='/'?'index.html':route==='/app.js'?'app.js':route==='/logo-micasa.png'?'logo-micasa.png':null;if(!filename)return send(res,404,{error:'No encontrado.'});
+ const data=fs.readFileSync(path.join(pub,filename));res.writeHead(200,{'Content-Type':filename.endsWith('.js')?'text/javascript; charset=utf-8':filename.endsWith('.png')?'image/png':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'DENY'});res.end(data);
  }catch(err){console.error('Error de solicitud:',err.message);send(res,500,{error:'Ocurrió un problema. Inténtalo nuevamente.'})}});
 if(require.main===module)server.listen(port,'0.0.0.0',()=>console.log(`MiCasa iniciado en el puerto ${port}`));
 module.exports=server;
