@@ -4,6 +4,8 @@ const BASE=process.env.SUPABASE_URL?.replace(/\/$/,'');
 const KEY=process.env.SUPABASE_PUBLISHABLE_KEY;
 const production=process.env.NODE_ENV==='production';
 const port=Number(process.env.PORT)||3000;
+const {getOfficialData}=require('./public-data');
+const {getNews}=require('./news');
 const pub=path.join(__dirname,'public');
 const throttle=new Map();
 function send(res,status,obj,headers={}){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers});res.end(JSON.stringify(obj))}
@@ -18,6 +20,8 @@ async function session(req,res){const c=cookies(req);let token=c.mc_access;let u
 function limited(req){const now=Date.now(),ip=req.socket.remoteAddress;const v=throttle.get(ip)||[];const recent=v.filter(t=>now-t<600000);recent.push(now);throttle.set(ip,recent);if(throttle.size>5000)for(const [k,a] of throttle)if(a.every(t=>now-t>=600000))throttle.delete(k);return recent.length>20}
 const server=http.createServer(async(req,res)=>{try{
  const url=new URL(req.url,'http://localhost'), route=url.pathname;
+ if(route==='/api/noticias'&&req.method==='GET')return send(res,200,await getNews());
+ if(route==='/api/indicadores-publicos'&&req.method==='GET')return send(res,200,await getOfficialData());
  if(route.startsWith('/api/')){
   if(!BASE||!KEY)return send(res,503,{error:'El servicio aún no está configurado.'});
   if(!['GET','HEAD'].includes(req.method)&&!sameOrigin(req))return send(res,403,{error:'Solicitud no autorizada.'});
@@ -50,8 +54,8 @@ const server=http.createServer(async(req,res)=>{try{
   res.writeHead(303,{'Location':success?'/?confirmacion=ok#micuenta':'/?confirmacion=error#micuenta','Cache-Control':'no-store','Referrer-Policy':'no-referrer'});return res.end();
  }
  if(req.method!=='GET')return send(res,405,{error:'Método no permitido.'});
- const filename=route==='/'?'index.html':route==='/app.js'?'app.js':route==='/logo-micasa.png'?'logo-micasa.png':null;if(!filename)return send(res,404,{error:'No encontrado.'});
- const data=fs.readFileSync(path.join(pub,filename));res.writeHead(200,{'Content-Type':filename.endsWith('.js')?'text/javascript; charset=utf-8':filename.endsWith('.png')?'image/png':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'DENY'});res.end(data);
+ const filename=route==='/'?'index.html':route==='/app.js'?'app.js':route==='/logo-micasa.png'?'logo-micasa.png':route==='/actualidad-cuenca.jpg'?'actualidad-cuenca.jpg':route==='/noticia-agua.jpg'?'noticia-agua.jpg':route==='/noticia-electricidad.jpg'?'noticia-electricidad.jpg':null;if(!filename)return send(res,404,{error:'No encontrado.'});
+ const data=fs.readFileSync(path.join(pub,filename));res.writeHead(200,{'Content-Type':filename.endsWith('.js')?'text/javascript; charset=utf-8':filename.endsWith('.jpg')?'image/jpeg':filename.endsWith('.png')?'image/png':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'DENY'});res.end(data);
  }catch(err){console.error('Error de solicitud:',err.message);send(res,500,{error:'Ocurrió un problema. Inténtalo nuevamente.'})}});
 if(require.main===module)server.listen(port,'0.0.0.0',()=>console.log(`MiCasa iniciado en el puerto ${port}`));
 module.exports=server;

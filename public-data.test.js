@@ -1,0 +1,4 @@
+'use strict';
+const {test}=require('node:test');const assert=require('node:assert/strict');const {parseElectricity}=require('./public-data');
+test('agrupa solo el último mes, convierte decimales y conserva el período',()=>{const value=parseElectricity({success:true,result:{records:[{anio:'2026',mes:'2',generacion_mwh:'100,25',fecha_act:'2026-03-16'},{anio:'2026',mes:'2',generacion_mwh:'29,75'},{anio:'2026',mes:'1',generacion_mwh:'999'}]}});assert.equal(value.periodo,'2026-02');assert.equal(value.mwh,130)});
+test('rechaza resultados incompletos y valores no numéricos',()=>{assert.throws(()=>parseElectricity({success:true,result:{records:[{anio:'2026',mes:'2',generacion_mwh:'4'},{anio:'2026',mes:'2',generacion_mwh:'8'}]}}));assert.throws(()=>parseElectricity({success:true,result:{records:[{anio:'2026',mes:'2',generacion_mwh:'error'},{anio:'2026',mes:'1',generacion_mwh:'1'}]}}))});
