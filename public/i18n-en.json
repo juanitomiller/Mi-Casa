@@ -364,5 +364,9 @@
   "Versión editable para completar los datos académicos.": "Editable document for completing academic details.",
   "Documento preparado; faltan confirmar escuela y sección.": "Document prepared; school and class section need confirmation.",
   "Datos por confirmar": "Details to confirm",
-  "Borrador disponible": "Draft available"
+  "Borrador disponible": "Draft available",
+  "Vista previa del PDF": "Preview PDF",
+  "Si tu navegador no muestra el documento, usa «Abrir PDF».": "If your browser cannot display the document, use “Open PDF”.",
+  "Vista previa en Word": "Preview in Word",
+  "El visor de Microsoft abre el documento público en modo lectura. Si no carga, descarga el archivo Word.": "Microsoft’s viewer opens the public document in read-only mode. If it does not load, download the Word file."
 }
