@@ -320,7 +320,7 @@
   "Plantilla de resumen y abstract": "Summary and abstract template",
   "Plantilla oficial sin completar.": "Uncompleted official template.",
   "Descargar plantilla ↓": "Download template ↓",
-  "Resumen y abstract del proyecto": "Summary and abstract of the project",
+  "Resumen y abstract del proyecto": "Project summary and abstract",
   "El abstract está disponible arriba; falta completar el resumen en español y preparar el PDF final.": "The abstract is available above; The summary in Spanish remains to be completed and the final PDF prepared.",
   "PDF final pendiente": "Final PDF pending",
   "Requisito del instructivo": "Instruction requirement",
@@ -353,5 +353,16 @@
   "Anexos y evidencias del proyecto": "Project appendices and evidence",
   "Planificación, capturas, riesgos y pruebas documentadas por el equipo.": "Planning, screenshots, risks and tests documented by the team.",
   "Anexos y evidencias · Word": "Appendices and evidence · Word",
-  "Versión editable del documento de anexos.": "Editable version of the appendices document."
+  "Versión editable del documento de anexos.": "Editable version of the appendices document.",
+  "MiCasa es una aplicación web académica diseñada para ayudar a los hogares a comprender y organizar la información sobre su consumo de agua y electricidad. El proyecto aborda la dificultad de relacionar los gastos mensuales de servicios básicos con las actividades cotidianas y el uso de electrodomésticos. Se desarrolló y desplegó un prototipo web que reúne herramientas editables para estimar el consumo eléctrico según la potencia y el tiempo de uso de los aparatos, así como el consumo de agua en actividades como la ducha. Las personas pueden ajustar los supuestos y precios unitarios para explorar consumos y costos mensuales aproximados. El sitio también incluye noticias e información pública relacionadas con estos servicios. Se desarrolló un área de cuenta para registrar y comparar consumos entre períodos, cuyo funcionamiento completo aún requiere verificación. El equipo realizó comprobaciones preliminares con datos de ejemplo para revisar algunos cálculos. El prototipo todavía no ha sido evaluado con usuarios externos, por lo que se requieren pruebas adicionales para conocer su facilidad de uso y utilidad. Las estimaciones no reemplazan la lectura del medidor ni las boletas, y no se han medido reducciones en gastos o impacto ambiental. Como mejoras futuras se consideran el consumo de gas y la captura automatizada de datos mediante sensores. MiCasa busca apoyar decisiones informadas y promover el uso responsable de los recursos.": "MiCasa is an academic web application designed to help households understand and organize information about their water and electricity consumption. The project addresses the difficulty of relating monthly utility expenses to everyday activities and the use of household appliances. A web prototype was developed and deployed, bringing together editable tools for estimating electricity consumption from appliance power and daily usage, as well as water use from activities such as showering. Users can adjust the assumptions and unit prices to explore approximate monthly consumption and costs. The website also offers a section with news and public information related to these services. An account area has been developed for recording and comparing consumption across periods, although its complete operation requires further verification. Preliminary checks were conducted by the project team using example data to review selected calculations. The prototype has not yet been evaluated with external users, so further testing is needed to assess its usability and usefulness. Estimated values do not replace meter readings or utility bills, and reductions in household costs or environmental impact have not been measured. Possible future improvements include natural gas estimates and automated data collection through sensors. MiCasa aims to support informed decisions and encourage responsible resource use.",
+  "VERSIÓN DE TRABAJO · ESPAÑOL": "WORKING DRAFT · SPANISH",
+  "Resumen del proyecto": "Project summary",
+  "Escuela y sección pendientes de confirmar en los archivos descargables.": "School and class section are pending confirmation in the downloadable files.",
+  "Resumen y abstract · PDF": "Summary and abstract · PDF",
+  "Documento de trabajo; escuela y sección pendientes de confirmar.": "Working draft; school and class section are pending confirmation.",
+  "Resumen y abstract · Word": "Summary and abstract · Word",
+  "Versión editable para completar los datos académicos.": "Editable document for completing academic details.",
+  "Documento preparado; faltan confirmar escuela y sección.": "Document prepared; school and class section need confirmation.",
+  "Datos por confirmar": "Details to confirm",
+  "Borrador disponible": "Draft available"
 }
