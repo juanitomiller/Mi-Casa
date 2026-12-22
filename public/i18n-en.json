@@ -368,5 +368,21 @@
   "Vista previa del PDF": "Preview PDF",
   "Si tu navegador no muestra el documento, usa «Abrir PDF».": "If your browser cannot display the document, use “Open PDF”.",
   "Vista previa en Word": "Preview in Word",
-  "El visor de Microsoft abre el documento público en modo lectura. Si no carga, descarga el archivo Word.": "Microsoft’s viewer opens the public document in read-only mode. If it does not load, download the Word file."
+  "El visor de Microsoft abre el documento público en modo lectura. Si no carga, descarga el archivo Word.": "Microsoft’s viewer opens the public document in read-only mode. If it does not load, download the Word file.",
+  "Idioma del texto": "Text language",
+  "Idioma del resumen y abstract": "Summary and abstract language",
+  "Conoce MiCasa y descubre sus herramientas para el hogar.": "Get to know MiCasa and explore its tools for your home.",
+  "Portafolio académico": "Academic portfolio",
+  "PROYECTO ACADÉMICO": "ACADEMIC PROJECT",
+  "MiCasa · PEP801": "MiCasa · PEP801",
+  "Vista de la página principal del prototipo.": "View of the prototype home page.",
+  "Las estimaciones dependen de los datos ingresados y no reemplazan las boletas ni las lecturas del medidor.": "Estimates depend on the information entered and do not replace utility bills or meter readings.",
+  "Borrador en PDF; datos académicos por confirmar.": "PDF draft; academic details remain to be confirmed.",
+  "Borrador editable con datos académicos por confirmar.": "Editable draft with academic details to be confirmed.",
+  "Informe de avance compartido por el equipo.": "Progress report shared by the team.",
+  "Sobre esta carpeta": "About this folder",
+  "Reúne los antecedentes y la formulación inicial del proyecto.": "This folder brings together the background and initial project proposal.",
+  "Versión anterior del informe, correspondiente a la semana 7.": "Earlier version of the report from week 7.",
+  "Esta carpeta reúne la documentación de ejecución y las evidencias disponibles del proyecto.": "This folder contains implementation documents and available project evidence.",
+  "Portafolio académico · PEP801": "Academic portfolio · PEP801"
 }
