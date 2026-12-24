@@ -426,5 +426,8 @@
   "Cerrar mensaje": "Close message",
   "Profesor Marcelo:": "Professor Marcelo:",
   "Le escribo porque tengo tres trabajos pendientes de calificación y uno de ellos figura con nota 1,0, mientras que mis compañeros obtuvieron 7,0. Los trabajos sí fueron realizados, pero tuve dificultades para subirlos en su momento. ¿Podría, por favor, revisar mi situación?": "I am writing because I have three assignments awaiting grading, and one is marked 1.0 while my teammates received 7.0. The assignments were completed, but I had difficulty submitting them at the time. Could you please review my situation?",
-  "Muchas gracias por su tiempo.": "Thank you very much for your time."
+  "Muchas gracias por su tiempo.": "Thank you very much for your time.",
+  "Un mensaje para usted": "A message for you",
+  "Profesor Marcelo, Juan Campos le dejó una nota": "Professor Marcelo, Juan Campos left you a note",
+  "Presione para leer el mensaje": "Click to read the message"
 }
